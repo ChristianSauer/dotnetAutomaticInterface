@@ -202,8 +202,13 @@ public static class Builder
         )
         {
             var addNullable = new AddNullableAnnotationSyntaxRewriter();
+            // Modify the full parameter display string to add the nullable annotation
             return addNullable
-                .Visit(param.DeclaringSyntaxReferences.First().GetSyntax())
+                .Visit(
+                    SyntaxFactory.ParseParameterList(
+                        param.ToDisplayString(FullyQualifiedDisplayFormat)
+                    )
+                )
                 .ToFullString();
         }
         return param.ToDisplayString(FullyQualifiedDisplayFormat);
