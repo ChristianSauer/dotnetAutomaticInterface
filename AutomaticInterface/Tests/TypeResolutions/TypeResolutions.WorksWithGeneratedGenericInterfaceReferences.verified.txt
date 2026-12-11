@@ -11,13 +11,13 @@ namespace Processor
     [global::System.CodeDom.Compiler.GeneratedCode("DotnetAutomaticInterface", "")]
     public partial interface IModelProcessor
     {
-        /// <inheritdoc cref="Processor.ModelProcessor.Template" />
+        /// <inheritdoc cref="P:Processor.ModelProcessor.Template" />
         global::Models.IModel<T> Template { get; }
         
-        /// <inheritdoc cref="Processor.ModelProcessor.Process{T1, T2}(IModel{T1})" />
+        /// <inheritdoc cref="M:Processor.ModelProcessor.Process``2(IModel{``0})~IModel{System.Collections.Generic.List{``1}}" />
         global::Models.IModel<global::System.Collections.Generic.List<T2>> Process<T1, T2>(global::Models.IModel<T1> model) where T1 : global::Models.IModel<global::System.Collections.Generic.List<T2>>;
         
-        /// <inheritdoc cref="Processor.ModelProcessor.ModelChanged" />
+        /// <inheritdoc cref="E:Processor.ModelProcessor.ModelChanged" />
         event EventHandler<global::Models.IModel<T>> ModelChanged;
         
     }

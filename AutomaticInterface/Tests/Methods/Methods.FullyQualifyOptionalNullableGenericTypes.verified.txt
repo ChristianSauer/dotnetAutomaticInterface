@@ -12,7 +12,7 @@ namespace AutomaticInterfaceExample
     [global::System.CodeDom.Compiler.GeneratedCode("DotnetAutomaticInterface", "")]
     public partial interface IDemoClass
     {
-        /// <inheritdoc cref="AutomaticInterfaceExample.DemoClass.TryStartTransaction(int?, AutomaticInterfaceExample.Types.Model{AutomaticInterfaceExample.Types.Model2})" />
+        /// <inheritdoc cref="M:AutomaticInterfaceExample.DemoClass.TryStartTransaction(System.Nullable{System.Int32},AutomaticInterfaceExample.Types.Model{AutomaticInterfaceExample.Types.Model2})~System.Boolean" />
         bool TryStartTransaction(int? param, global::AutomaticInterfaceExample.Types.Model<global::AutomaticInterfaceExample.Types.Model2>? modelParam = null);
         
     }

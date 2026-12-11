@@ -11,10 +11,10 @@ namespace Root.Processor
     [global::System.CodeDom.Compiler.GeneratedCode("DotnetAutomaticInterface", "")]
     public partial interface IModelProcessor
     {
-        /// <inheritdoc cref="Root.Processor.ModelProcessor.ProcessFullyQualified(Root.ModelsRoot.Models.IModel)" />
+        /// <inheritdoc cref="M:Root.Processor.ModelProcessor.ProcessFullyQualified(Root.ModelsRoot.Models.IModel)~Root.ModelsRoot.Models.IModel" />
         global::Root.ModelsRoot.Models.IModel ProcessFullyQualified(global::Root.ModelsRoot.Models.IModel model);
         
-        /// <inheritdoc cref="Root.Processor.ModelProcessor.ProcessRelativeQualified(Root.ModelsRoot.Models.IModel)" />
+        /// <inheritdoc cref="M:Root.Processor.ModelProcessor.ProcessRelativeQualified(Root.ModelsRoot.Models.IModel)~Root.ModelsRoot.Models.IModel" />
         global::Root.ModelsRoot.Models.IModel ProcessRelativeQualified(global::Root.ModelsRoot.Models.IModel model);
         
     }

@@ -24,11 +24,11 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
     <AnalysisLevel>latest-Recommended</AnalysisLevel>
-    <Version>6.0.3</Version>
+    <Version>6.0.4</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>1701;1702;NU5128</NoWarn>
-    <PackageReleaseNotes>Fix IndexOutOfRangeException (CS8785) when the attribute binds with errors, e.g. during Hot Reload. A class whose interface cannot be generated now gets warning DAI001 instead of dropping all generated interfaces.</PackageReleaseNotes>
+    <PackageReleaseNotes>Generated interfaces can reference other generated interfaces; fully qualified nullable parameters with default null; inheritdoc crefs use documentation IDs. See README.</PackageReleaseNotes>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugGenerator|AnyCPU'">
