@@ -70,13 +70,6 @@ public static class RoslynExtensionsAutomaticInterface
         List<string> generatedInterfaceNames
     )
     {
-        string? RenderTypeSymbolWithNullableAnnotation(SymbolDisplayPart part) =>
-            part.Symbol is ITypeSymbol typeSymbol
-                ? typeSymbol
-                    .WithNullableAnnotation(NullableAnnotation.Annotated)
-                    .ToDisplayString(displayFormat)
-                : null;
-
         // Special case for reference parameters with default value null (e.g. string x = null) - the nullable
         // context isn't applied automatically, so it must be forced explicitly
         var forceNullableAnnotation =
@@ -89,12 +82,20 @@ public static class RoslynExtensionsAutomaticInterface
                 }
             && symbol.NullableAnnotation != NullableAnnotation.Annotated;
 
-        return ToDisplayString(
-            symbol,
-            displayFormat,
-            generatedInterfaceNames,
-            forceNullableAnnotation ? RenderTypeSymbolWithNullableAnnotation : null
-        );
+        var displayString = ToDisplayString(symbol, displayFormat, generatedInterfaceNames);
+        if (!forceNullableAnnotation)
+        {
+            return displayString;
+        }
+
+        // Append "?" after the whole type (e.g. Model<Model2>?), not to each of its display parts:
+        // a generic type is split into several parts, one per type argument. The type is the first
+        // thing in the parameter's display string, only modifiers like "in" can come before it.
+        var typeString = symbol.Type.ToDisplayString(displayFormat, generatedInterfaceNames);
+        var typeIndex = displayString.IndexOf(typeString, StringComparison.Ordinal);
+        return typeIndex < 0
+            ? displayString
+            : displayString.Insert(typeIndex + typeString.Length, "?");
     }
 
     public static string ToDisplayString(
@@ -109,8 +110,7 @@ public static class RoslynExtensionsAutomaticInterface
     private static string ToDisplayString(
         this ISymbol symbol,
         SymbolDisplayFormat displayFormat,
-        List<string> generatedInterfaceNames,
-        Func<SymbolDisplayPart, string?>? customRenderDisplayPart = null
+        List<string> generatedInterfaceNames
     )
     {
         var displayStringBuilder = new StringBuilder();
@@ -132,8 +132,7 @@ public static class RoslynExtensionsAutomaticInterface
             }
             else
             {
-                var customRender = customRenderDisplayPart?.Invoke(part);
-                displayStringBuilder.Append(customRender ?? part.ToString());
+                displayStringBuilder.Append(part.ToString());
             }
         }
 

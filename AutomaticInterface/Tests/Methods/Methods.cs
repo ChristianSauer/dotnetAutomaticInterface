@@ -100,6 +100,37 @@ public class Methods
     }
 
     [Fact]
+    public async Task FullyQualifyOptionalNullableGenericTypes()
+    {
+        const string code = """
+
+            using DotnetAutomaticInterface;
+
+
+            namespace AutomaticInterfaceExample {
+
+                namespace Types {
+                    public class Model<T>;
+                    public class Model2;
+                }
+
+                [GenerateAutomaticInterface]
+                public class DemoClass
+                {
+                    public bool TryStartTransaction(int? param, Types.Model<Types.Model2> modelParam = null)
+                    {
+                        return true;
+                    }
+                }
+
+            }
+
+
+            """;
+        await Verify(Infrastructure.GenerateCode(code));
+    }
+
+    [Fact]
     public async Task AddsPublicMethodToInterface()
     {
         const string code = """
