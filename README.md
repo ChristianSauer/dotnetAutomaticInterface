@@ -138,7 +138,7 @@ namespace AutomaticInterfaceExample
 ## How to use it?
 
 1. Install the nuget: `dotnet add package AutomaticInterface`.
-2. Add `using AutomaticInterface;` or (Pro-tip) add `global using AutomaticInterface;` to your GlobalUsings.
+2. Add `using DotnetAutomaticInterface;` or (Pro-tip) add `global using DotnetAutomaticInterface;` to your GlobalUsings.
 3. Tag your class with the `[GenerateAutomaticInterface]` attribute.
 4. The Interface should now be available.
 
@@ -189,6 +189,10 @@ Note that we use [Verify](https://github.com/VerifyTests/Verify) for testing. It
 
 ## Changelog
 
+### 6.0.4
+
+- Generated interfaces can reference other generated interfaces (fully qualified). Thanks simonmckenzie!
+
 ### 6.0.3
 
 - Fix `IndexOutOfRangeException` (CS8785) when the attribute binds with errors, e.g. during Hot Reload in Visual Studio. Such attribute arguments now fall back to their defaults.
@@ -204,7 +208,7 @@ Forked from [AutomaticInterface](https://github.com/codecentric/net_automatic_in
 
 ### 5.2.6
 
-- Fix wrong documenation on interface for this library 
+- Fix wrong documentation on interface for this library 
 - Fix handling of parameters with default null. Thanks paramamue!
 
 ### 5.2.5

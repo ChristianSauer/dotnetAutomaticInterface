@@ -41,6 +41,12 @@ public class AutomaticInterfaceGenerator : IIncrementalGenerator
             return;
         }
 
+        var generatedInterfaceNames = enumerations
+            .Select(TryGetInterfaceNameFor)
+            .Where(name => name != null)
+            .Cast<string>()
+            .ToList();
+
         foreach (var type in enumerations)
         {
             var typeNamespace = type.ContainingNamespace.IsGlobalNamespace
@@ -50,7 +56,7 @@ public class AutomaticInterfaceGenerator : IIncrementalGenerator
             string code;
             try
             {
-                code = Builder.BuildInterfaceFor(type);
+                code = Builder.BuildInterfaceFor(type, generatedInterfaceNames);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
@@ -69,6 +75,20 @@ public class AutomaticInterfaceGenerator : IIncrementalGenerator
 
             var hintName = $"{typeNamespace}.I{type.Name}";
             context.AddSource(hintName, code);
+        }
+    }
+
+    // Only used to resolve references between generated interfaces; a class that fails here is
+    // reported by BuildInterfaceFor below, so it must not stop the others.
+    private static string? TryGetInterfaceNameFor(ITypeSymbol type)
+    {
+        try
+        {
+            return Builder.GetInterfaceNameFor(type);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            return null;
         }
     }
 
