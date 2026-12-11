@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Immutable;
+using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
@@ -46,10 +47,37 @@ public class AutomaticInterfaceGenerator : IIncrementalGenerator
                 ? $"${Guid.NewGuid()}"
                 : $"{type.ContainingNamespace}";
 
-            var code = Builder.BuildInterfaceFor(type);
+            string code;
+            try
+            {
+                code = Builder.BuildInterfaceFor(type);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                // An exception escaping a generator drops all of its output (CS8785), i.e. every
+                // interface of the project. Report this class and keep generating the others.
+                context.ReportDiagnostic(
+                    Diagnostic.Create(
+                        GenerationFailed,
+                        type.Locations.FirstOrDefault(),
+                        type.Name,
+                        $"{ex.GetType().Name}: {ex.Message}"
+                    )
+                );
+                continue;
+            }
 
             var hintName = $"{typeNamespace}.I{type.Name}";
             context.AddSource(hintName, code);
         }
     }
+
+    private static readonly DiagnosticDescriptor GenerationFailed = new(
+        id: "DAI001",
+        title: "Interface could not be generated",
+        messageFormat: "DotnetAutomaticInterface could not generate the interface for '{0}': {1}",
+        category: "DotnetAutomaticInterface",
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: true
+    );
 }

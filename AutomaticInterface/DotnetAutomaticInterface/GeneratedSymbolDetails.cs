@@ -60,22 +60,28 @@ internal sealed class GeneratedSymbolDetails(
     /// </returns>
     private static T PrepareValue<T>(AttributeData? generationAttribute, string key, T defaultValue)
     {
-        var parameterSymbol = generationAttribute?.AttributeConstructor?.Parameters.SingleOrDefault(
-            x => x.Name == key
-        );
-
-        if (parameterSymbol != null)
+        var parameters = generationAttribute?.AttributeConstructor?.Parameters ?? default;
+        if (parameters.IsDefaultOrEmpty)
         {
-            var index = generationAttribute!.AttributeConstructor!.Parameters.IndexOf(
-                parameterSymbol
-            );
-            var result = generationAttribute.ConstructorArguments[index].Value;
-            if (result != null)
+            return defaultValue;
+        }
+
+        var index = -1;
+        for (var i = 0; i < parameters.Length; i++)
+        {
+            if (parameters[i].Name == key)
             {
-                return (T)result;
+                index = i;
+                break;
             }
         }
 
-        return defaultValue;
+        // While the attribute is being edited (e.g. during Hot Reload in Visual Studio) Roslyn can
+        // bind it with errors: the constructor is known, but ConstructorArguments is shorter than its
+        // parameter list or holds values of another type. Fall back to the default instead of throwing.
+        var arguments = generationAttribute!.ConstructorArguments;
+        return index >= 0 && index < arguments.Length && arguments[index].Value is T value
+            ? value
+            : defaultValue;
     }
 }

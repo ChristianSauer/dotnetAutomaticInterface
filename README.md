@@ -189,6 +189,11 @@ Note that we use [Verify](https://github.com/VerifyTests/Verify) for testing. It
 
 ## Changelog
 
+### 6.0.3
+
+- Fix `IndexOutOfRangeException` (CS8785) when the attribute binds with errors, e.g. during Hot Reload in Visual Studio. Such attribute arguments now fall back to their defaults.
+- If the interface for one class cannot be generated, the generator reports warning `DAI001` for that class and still generates all other interfaces, instead of dropping them all.
+
 ### 6.0.0
 
 Forked from [AutomaticInterface](https://github.com/codecentric/net_automatic_interface) because I no longer work there and it is uncertain if somebody takes it over.

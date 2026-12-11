@@ -24,11 +24,11 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <EnableNETAnalyzers>True</EnableNETAnalyzers>
     <AnalysisLevel>latest-Recommended</AnalysisLevel>
-    <Version>6.0.2</Version>
+    <Version>6.0.3</Version>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>1701;1702;NU5128</NoWarn>
-    <PackageReleaseNotes>First release after fork, identical to AutomaticInterface 5.2.7</PackageReleaseNotes>
+    <PackageReleaseNotes>Fix IndexOutOfRangeException (CS8785) when the attribute binds with errors, e.g. during Hot Reload. A class whose interface cannot be generated now gets warning DAI001 instead of dropping all generated interfaces.</PackageReleaseNotes>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='DebugGenerator|AnyCPU'">
@@ -49,5 +49,9 @@
       Visible="false"
     />
     <None Include="../../README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
   </ItemGroup>
 </Project>
